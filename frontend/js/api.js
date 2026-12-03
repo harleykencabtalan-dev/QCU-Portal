@@ -329,6 +329,16 @@ window.QcuApi = (() => {
         if (!adminRemarks.trim()) throw new Error("Rejection reason is required.");
         res.status = "REJECTED";
         res.admin_remarks = adminRemarks;
+      } else if (decision === "FEEDBACK") {
+        if (!adminRemarks.trim()) throw new Error("Feedback message is required.");
+        res.admin_remarks = adminRemarks;
+        demo.audit_logs.unshift({
+          id: Date.now(),
+          actor_name: currentDemoUser().name,
+          action: "FEEDBACK",
+          details: `Sent feedback on ${res.reference_code}: ${adminRemarks}`,
+          created_at: new Date().toISOString().slice(0, 19).replace("T", " "),
+        });
       }
       return { reservation: res, auto_rejected_ids: autoRejected, published_event: publishedEvent };
     },

@@ -608,13 +608,13 @@ final class ReservationService
     public static function reviewReservation(PDO $pdo, int $reservationId, array $admin, string $decision, ?string $remarks): array
     {
         $decision = strtoupper(trim($decision));
-        if (!in_array($decision, ['APPROVE', 'REJECT', 'FORCE_CANCEL'], true)) {
-            Response::error('decision must be APPROVE, REJECT, or FORCE_CANCEL.', 422);
+        if (!in_array($decision, ['APPROVE', 'REJECT', 'FORCE_CANCEL', 'FEEDBACK'], true)) {
+            Response::error('decision must be APPROVE, REJECT, FORCE_CANCEL, or FEEDBACK.', 422);
         }
 
         $remarks = $remarks !== null ? trim($remarks) : null;
-        if ($decision === 'REJECT' && ($remarks === null || $remarks === '')) {
-            Response::error('admin_remarks is required when rejecting a reservation.', 422);
+        if (in_array($decision, ['REJECT', 'FEEDBACK'], true) && ($remarks === null || $remarks === '')) {
+            Response::error('admin_remarks is required when rejecting or sending feedback.', 422);
         }
 
         $pdo->beginTransaction();
@@ -754,6 +754,18 @@ final class ReservationService
                     ':aid' => $admin['id'],
                     ':tid' => (string) $reservationId,
                     ':det' => "Rejected {$res['reference_code']}: {$remarks}",
+                ]);
+            } elseif ($decision === 'FEEDBACK') {
+                $pdo->prepare(
+                    "UPDATE reservations SET admin_remarks = :rem, reviewed_by = :aid, reviewed_at = NOW() WHERE id = :id"
+                )->execute([':rem' => $remarks, ':aid' => $admin['id'], ':id' => $reservationId]);
+
+                $pdo->prepare(
+                    "INSERT INTO audit_logs (actor_user_id, action, target_type, target_id, details) VALUES (:aid, 'TICKET_UPDATE', 'RESERVATION', :tid, :det)"
+                )->execute([
+                    ':aid' => $admin['id'],
+                    ':tid' => (string) $reservationId,
+                    ':det' => "Sent feedback on {$res['reference_code']}: {$remarks}",
                 ]);
             } else {
                 $pdo->prepare(

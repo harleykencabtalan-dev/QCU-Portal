@@ -571,6 +571,42 @@
     });
   }
 
+  function showFeedbackModal(resId) {
+    const r = state.reservations.find((x) => x.id === Number(resId));
+    openModal(
+      "Send Feedback / Missing Requirement",
+      `
+      <p class="row-sub" style="margin-top:0;margin-bottom:12px;">
+        Notify the student about a missing requirement or needed update while keeping the request <strong>Pending</strong>.
+      </p>
+      <form id="feedback-form" class="form-stack">
+        <div class="field">
+          <label for="feedback-msg">Feedback for ${esc(r?.requester_name || "Student")}</label>
+          <textarea id="feedback-msg" class="textarea-frost" required placeholder="e.g., Missing signed Adviser Endorsement PDF. Please submit before approval.">${esc(r?.admin_remarks || "")}</textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn-pill btn-frost" id="cancel-feedback">Cancel</button>
+          <button type="submit" class="btn-pill btn-hero">Send Feedback</button>
+        </div>
+      </form>
+      `
+    );
+    document.getElementById("cancel-feedback").addEventListener("click", closeModal);
+    document.getElementById("feedback-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const msg = document.getElementById("feedback-msg").value.trim();
+        await api.reviewReservation(resId, "FEEDBACK", msg);
+        closeModal();
+        await refreshData();
+        render();
+        toast("Feedback sent to student.");
+      } catch (err) {
+        toast(err.message, "error");
+      }
+    });
+  }
+
   // =========================================================================
   // Calendar Helpers
   // =========================================================================
@@ -1234,10 +1270,12 @@
           </div>
           <span class="row-sub"><strong>${esc(r.facility_name)}</strong> · ${esc(r.reservation_date)} (${esc(r.start_time)}–${esc(r.end_time)}) · ${r.expected_headcount} pax</span>
           <span class="row-sub">Requester: ${esc(r.requester_name)}${r.requester_organization ? " (" + esc(r.requester_organization) + ")" : ""}${r.attachment_name ? " · 📎 " + esc(r.attachment_name) : ""}</span>
+          ${r.admin_remarks ? `<span class="row-sub" style="color:var(--blue-hero-deep);">Admin Feedback: ${esc(r.admin_remarks)}</span>` : ""}
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn-pill btn-success-soft btn-sm" data-approve-res="${r.id}">
               ✓ Approve${r.has_conflict ? " (Auto-Rejects Overlap)" : ""}
             </button>
+            <button type="button" class="btn-pill btn-frost btn-sm" data-feedback-res="${r.id}">💬 Feedback</button>
             <button type="button" class="btn-pill btn-danger-soft btn-sm" data-reject-res="${r.id}">✕ Reject</button>
           </div>
         </div>`
@@ -1271,11 +1309,6 @@
           <div class="section-head">
             <h2 class="section-title">Pending Approval Queue (${pending.length})</h2>
           </div>
-          ${
-            hasConflicts
-              ? `<div class="conflict-banner">${ICONS.alert}<span>Competing PENDING requests detected. Approving one automatically rejects overlapping requests.</span></div>`
-              : ""
-          }
           <div class="hairline-list">${queueHtml}</div>
         </div>
 
@@ -1339,6 +1372,10 @@
 
     root.querySelectorAll("[data-reject-res]").forEach((btn) => {
       btn.addEventListener("click", () => showRejectModal(btn.dataset.rejectRes));
+    });
+
+    root.querySelectorAll("[data-feedback-res]").forEach((btn) => {
+      btn.addEventListener("click", () => showFeedbackModal(btn.dataset.feedbackRes));
     });
 
     root.querySelectorAll("[data-cfg-fac]").forEach((btn) => {
