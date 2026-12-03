@@ -78,10 +78,13 @@
       ${html}
     `;
     overlay.classList.remove("hidden");
+    document.body.classList.add("modal-open");
+    document.getElementById("modal-dialog").scrollTop = 0;
   }
 
   function closeModal() {
     document.getElementById("modal-overlay").classList.add("hidden");
+    document.body.classList.remove("modal-open");
   }
 
   function statusBadge(status) {
@@ -242,31 +245,14 @@
       </div>
     `;
 
-    const qrPassHtml = `
-      <div class="digital-id-card" style="max-width:360px;margin:0 auto;">
-        <div class="id-card-top">
-          <span class="id-uni">SCANNABLE CAMPUS ENTRY QR</span>
-          <span class="badge badge-yellow">${esc(d.stuNo)}</span>
-        </div>
-        <div class="id-body" style="justify-content:center;flex-direction:column;text-align:center;">
-          <div class="id-qr-wrap">${qr.renderQrSvg(u.digital_id_qr_payload, 168)}</div>
-          <div>
-            <div style="font-size:16px;font-weight:800;">${esc(u.name)}</div>
-            <div style="font-size:12px;opacity:0.85;">${esc(d.program)} · ${esc(u.college || "")}</div>
-          </div>
-        </div>
-      </div>
-    `;
-
-    const activeView = state.idCardSide === "back" ? backHtml : state.idCardSide === "qr" ? qrPassHtml : frontHtml;
+    const activeView = state.idCardSide === "back" ? backHtml : frontHtml;
 
     openModal(
       null,
       `
       <div class="id-tabs-bar">
-        <button type="button" class="day-pill ${state.idCardSide === "front" ? "active" : ""}" data-id-side="front">Front ID</button>
+        <button type="button" class="day-pill ${state.idCardSide !== "back" ? "active" : ""}" data-id-side="front">Front ID</button>
         <button type="button" class="day-pill ${state.idCardSide === "back" ? "active" : ""}" data-id-side="back">Back ID</button>
-        <button type="button" class="day-pill ${state.idCardSide === "qr" ? "active" : ""}" data-id-side="qr">QR Scan Pass</button>
       </div>
       ${activeView}
       `
