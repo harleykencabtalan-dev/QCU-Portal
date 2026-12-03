@@ -1263,7 +1263,7 @@
       .join("");
 
     root.innerHTML = `
-      <section class="grid-equal">
+      <section class="grid-queue-config">
         <div class="glass-panel">
           <div class="section-head">
             <h2 class="section-title">Pending Approval Queue (${pending.length})</h2>
@@ -1398,7 +1398,7 @@
       .join("");
 
     root.innerHTML = `
-      <section class="grid-equal">
+      <section class="grid-queue-config">
         <div class="glass-panel frost-bright">
           <div class="section-head"><h2 class="section-title">Publish Campus Announcement</h2></div>
           <form id="ann-form" class="form-stack">

@@ -540,6 +540,13 @@ body.modal-open {
   gap: 22px;
 }
 
+.grid-queue-config {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
 /* ==========================================================================
    Dashboard: Class Schedule + Interactive Monthly Calendar
    ========================================================================== */
@@ -1450,7 +1457,7 @@ body.modal-open {
    Responsive Breakpoints (PC + Tablet + Mobile)
    ========================================================================== */
 @media (max-width: 960px) {
-  .grid-2, .grid-equal, .facility-tabs, .fac-catalog {
+  .grid-2, .grid-equal, .grid-queue-config, .facility-tabs, .fac-catalog {
     grid-template-columns: 1fr;
   }
 }
@@ -1689,12 +1696,13 @@ body.modal-open {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .fac-col {
   display: flex;
   flex-direction: column;
+  height: 100%;
 }
 
 .fac-banner {
@@ -1785,6 +1793,7 @@ body.modal-open {
   flex-direction: column;
   gap: 9px;
   margin-bottom: 18px;
+  flex: 1;
 }
 
 .fac-spec-row {
