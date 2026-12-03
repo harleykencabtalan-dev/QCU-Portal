@@ -185,24 +185,32 @@
           <svg width="110" height="160" viewBox="0 0 60 90" fill="#1e3a8a"><rect x="26" y="10" width="8" height="72"/><rect x="14" y="25" width="6" height="57"/><rect x="40" y="25" width="6" height="57"/></svg>
         </div>
         <div class="qcu-id-front-head">
-          <div class="qcu-id-seals">${qcuSealImg}${qcSealSvg}</div>
-          <div>
-            <div class="qcu-id-uni-title">QUEZON CITY<br/>UNIVERSITY</div>
-            <div class="qcu-id-uni-addr">673 Quirino Highway, San Bartolome<br/>Novaliches, Quezon City</div>
+          <div class="qcu-id-head-left">
+            <div class="qcu-id-seals">${qcuSealImg}${qcSealSvg}</div>
+            <div>
+              <div class="qcu-id-uni-title">QUEZON CITY UNIVERSITY</div>
+              <div class="qcu-id-uni-addr">673 Quirino Highway, San Bartolome, Novaliches, Quezon City</div>
+            </div>
           </div>
+          ${u.is_student_leader ? `<span class="badge badge-yellow">Leader</span>` : ""}
         </div>
         <div class="qcu-id-front-body">
-          <div class="qcu-id-photo-box" aria-label="Student Portrait Placeholder">
-            ${portraitSvg}
-            <span style="font-size:11px;font-weight:800;margin-top:4px;color:#334155;">${esc(u.avatar_initials)}</span>
+          <div class="qcu-id-photo-col">
+            <div class="qcu-id-photo-box" aria-label="Student Portrait Placeholder">
+              ${portraitSvg}
+              <span style="font-size:11px;font-weight:800;margin-top:2px;color:#334155;">${esc(u.avatar_initials)}</span>
+            </div>
+            <div class="qcu-id-studno">${esc(d.stuNo)}</div>
           </div>
-          <div class="qcu-id-studno">${esc(d.stuNo)}</div>
-          <div class="qcu-id-sig">${sigSvg}</div>
-          <div class="qcu-id-fullname">
-            ${esc(d.lastName)},
-            <small>${esc(d.firstMiddle)}</small>
+          <div class="qcu-id-info-col">
+            <div class="qcu-id-sig">${sigSvg}</div>
+            <div class="qcu-id-fullname">
+              ${esc(d.lastName)},
+              <small>${esc(d.firstMiddle)}</small>
+            </div>
+            <div style="font-size:11.5px;color:#475569;margin-top:6px;">${esc(u.college || "Quezon City University")}</div>
+            ${u.year_level ? `<div style="font-size:11px;color:#64748b;margin-top:2px;">${esc(u.year_level)}${u.organization_name ? " · " + esc(u.organization_name) : ""}</div>` : ""}
           </div>
-          ${u.is_student_leader ? `<span class="badge badge-yellow" style="margin-top:8px;">Verified Student Leader</span>` : ""}
         </div>
         <div class="qcu-id-program-band">${esc(d.program)}</div>
       </div>
@@ -211,34 +219,37 @@
     const backHtml = `
       <div class="qcu-id-card">
         <div class="qcu-id-back-body">
-          <div><span class="qcu-id-back-label">Date of Birth:</span> ${esc(d.birthDate)}</div>
-          <div style="margin-top:3px;"><span class="qcu-id-back-label">Address:</span> ${esc(d.address)}</div>
-          <div style="margin-top:10px;font-weight:800;">IN CASE OF EMERGENCY, PLEASE NOTIFY</div>
-          <div><span class="qcu-id-back-label">Name:</span> ${esc(d.emergencyName)}</div>
-          <div><span class="qcu-id-back-label">Phone No.:</span> ${esc(d.emergencyPhone)}</div>
+          <div>
+            <div><span class="qcu-id-back-label">Date of Birth:</span> ${esc(d.birthDate)}</div>
+            <div style="margin-top:2px;"><span class="qcu-id-back-label">Address:</span> ${esc(d.address)}</div>
+            <div style="margin-top:6px;font-weight:800;">IN CASE OF EMERGENCY, PLEASE NOTIFY</div>
+            <div><span class="qcu-id-back-label">Name:</span> ${esc(d.emergencyName)}</div>
+            <div><span class="qcu-id-back-label">Phone No.:</span> ${esc(d.emergencyPhone)}</div>
 
-          <div class="qcu-id-important">
-            <h4>IMPORTANT</h4>
-            <ul>
-              <li>The ID holder is a bona fide QCU student.</li>
-              <li>This ID is non-transferable.</li>
-              <li>This ID is invalid if altered or tampered with.</li>
-              <li>This ID should be worn conspicuously at all times inside the campus.</li>
-              <li>In case of loss, please return it to the Office of Student Affairs and Services Division. Contact number: 8806-3165</li>
-            </ul>
+            <div class="qcu-id-important">
+              <h4>IMPORTANT</h4>
+              <ul>
+                <li>The ID holder is a bona fide QCU student.</li>
+                <li>This ID is non-transferable and invalid if altered.</li>
+                <li>Wear conspicuously at all times inside campus.</li>
+                <li>If lost, return to OSAS Division (Tel: 8806-3165).</li>
+              </ul>
+            </div>
           </div>
 
-          <div class="qcu-id-signatory">
-            <div style="font-weight:800;font-size:11px;">MERLY P. DELA CRUZ</div>
-            <div style="font-size:9.5px;color:#475569;">Director, Student Affairs and Services Division</div>
-          </div>
+          <div class="qcu-id-back-right">
+            <div class="qcu-id-signatory">
+              <div style="font-weight:800;font-size:10.5px;">MERLY P. DELA CRUZ</div>
+              <div style="font-size:9px;color:#475569;">Director, Student Affairs and Services Division</div>
+            </div>
 
-          <div class="qcu-id-back-footer">
-            <div class="qcu-ched-stamp">QCU<br/>CHED<br/><span style="font-size:7px;font-weight:600;">UNIFAST</span></div>
-            <div style="text-align:center;">
-              <div style="font-size:9.5px;font-weight:700;margin-bottom:3px;">Valid Until : ${esc(d.validUntil)}</div>
-              ${qr.renderBarcodeSvg(d.stuNo, 154, 30)}
-              <div style="font-size:10px;font-weight:700;letter-spacing:0.08em;margin-top:2px;">${esc(d.stuNo)}</div>
+            <div class="qcu-id-back-footer">
+              <div class="qcu-ched-stamp">QCU · CHED UNIFAST</div>
+              <div style="text-align:center;">
+                <div style="font-size:9px;font-weight:700;margin-bottom:3px;">Valid Until: ${esc(d.validUntil)}</div>
+                ${qr.renderBarcodeSvg(d.stuNo, 148, 30)}
+                <div style="font-size:10px;font-weight:700;letter-spacing:0.08em;margin-top:2px;">${esc(d.stuNo)}</div>
+              </div>
             </div>
           </div>
         </div>
