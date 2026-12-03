@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-$path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+$path = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
 
 // Route all /api/* requests to the Pure PHP 8.2 REST backend
 if (str_starts_with($path, '/api')) {
@@ -24,6 +24,9 @@ if ($frontendRoot !== false) {
             'js'   => 'application/javascript; charset=utf-8',
             'json' => 'application/json; charset=utf-8',
             'svg'  => 'image/svg+xml',
+            'jpg'  => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'png'  => 'image/png',
             'ico'  => 'image/x-icon',
         ];
         if (isset($mimeTypes[$ext])) {

@@ -174,7 +174,7 @@
     if (!u) return;
     const d = getQcuIdDetails(u);
 
-    const qcuSealSvg = `<svg width="30" height="30" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#1d4ed8" stroke-width="2" fill="#fef3c7"/><path d="M16 7v14M11 12l5-5 5 5M9 22h14" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+    const qcuSealImg = `<img src="/QCU%20LOGO/images.jpg" alt="QCU Seal" class="qcu-id-seal-img" />`;
     const qcSealSvg = `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><polygon points="16,3 29,27 3,27" stroke="#3b6fc4" stroke-width="1.8" fill="#eff6ff"/><path d="M16 12v10M13 22h6" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/></svg>`;
     const portraitSvg = `<svg width="70" height="70" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="4" fill="#64748b"/><path d="M4.5 20.5c1-4 3.8-6 7.5-6s6.5 2 7.5 6" fill="#64748b"/></svg>`;
     const sigSvg = `<svg width="78" height="28" viewBox="0 0 90 32" fill="none"><path d="M12 24C18 10 28 6 24 22c-2 8 10-14 18-12 6 1-6 14 2 14 7 0 18-10 30-10" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -185,7 +185,7 @@
           <svg width="110" height="160" viewBox="0 0 60 90" fill="#1e3a8a"><rect x="26" y="10" width="8" height="72"/><rect x="14" y="25" width="6" height="57"/><rect x="40" y="25" width="6" height="57"/></svg>
         </div>
         <div class="qcu-id-front-head">
-          <div class="qcu-id-seals">${qcuSealSvg}${qcSealSvg}</div>
+          <div class="qcu-id-seals">${qcuSealImg}${qcSealSvg}</div>
           <div>
             <div class="qcu-id-uni-title">QUEZON CITY<br/>UNIVERSITY</div>
             <div class="qcu-id-uni-addr">673 Quirino Highway, San Bartolome<br/>Novaliches, Quezon City</div>
@@ -750,7 +750,6 @@
 
     root.innerHTML = `
       <section class="hero-stage">
-        <div class="hero-watermark" aria-hidden="true">QCU PORTAL</div>
         <div class="hero-content">
           <div>
             <div class="hero-eyebrow">${esc(u.college || "Quezon City University")}${u.is_student_leader ? " · Verified Student Leader" : ""}</div>
@@ -1027,7 +1026,6 @@
 
     root.innerHTML = `
       <section class="hero-stage" style="padding:22px 28px;">
-        <div class="hero-watermark" aria-hidden="true">CAMPUS</div>
         <div class="hero-content">
           <div>
             <div class="hero-eyebrow">Official University Feed</div>
@@ -1071,7 +1069,10 @@
         (sub) => `
       <tr>
         <td><strong>${esc(sub.code)}</strong></td>
-        <td>${esc(sub.title)}</td>
+        <td>
+          <div>${esc(sub.title)}</div>
+          <span class="mobile-grade-meta">${sub.units}u · MT ${esc(sub.midterm)} · Fin ${esc(sub.final)}</span>
+        </td>
         <td>${sub.units}</td>
         <td>${esc(sub.midterm)}</td>
         <td>${esc(sub.final)}</td>
@@ -1083,7 +1084,6 @@
 
     root.innerHTML = `
       <section class="hero-stage">
-        <div class="hero-watermark" aria-hidden="true">GRADES</div>
         <div class="hero-content">
           <div>
             <div class="hero-eyebrow">Academic Standing · ${esc(state.user.student_number || "23-0108")}</div>
@@ -1151,7 +1151,6 @@
 
     root.innerHTML = `
       <section class="hero-stage">
-        <div class="hero-watermark" aria-hidden="true">ADMIN</div>
         <div class="hero-content">
           <div>
             <div class="hero-eyebrow">Campus Operations · Admin POV</div>
