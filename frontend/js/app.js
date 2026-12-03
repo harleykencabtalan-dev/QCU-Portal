@@ -462,7 +462,12 @@
   }
 
   function showPovSwitcherModal() {
-    const rows = state.accounts
+    const regularStudent = state.accounts.find((a) => a.role === "STUDENT" && !a.is_student_leader);
+    const leaderStudent = state.accounts.find((a) => a.role === "STUDENT" && a.is_student_leader);
+    const adminAccount = state.accounts.find((a) => a.role === "ADMIN");
+    const demoAccounts = [regularStudent, leaderStudent, adminAccount].filter(Boolean);
+
+    const rows = demoAccounts
       .map((a) => {
         const isCurrent = a.id === state.user.id;
         const badge =
@@ -1080,10 +1085,7 @@
         (sub) => `
       <tr>
         <td><strong>${esc(sub.code)}</strong></td>
-        <td>
-          <div>${esc(sub.title)}</div>
-          <span class="mobile-grade-meta">${sub.units}u · MT ${esc(sub.midterm)} · Fin ${esc(sub.final)}</span>
-        </td>
+        <td>${esc(sub.title)}</td>
         <td>${sub.units}</td>
         <td>${esc(sub.midterm)}</td>
         <td>${esc(sub.final)}</td>
@@ -1116,6 +1118,7 @@
 
       <section class="glass-panel">
         <div class="day-pills">${semBtns}</div>
+        <div class="mobile-swipe-hint">← Swipe sideways to view all columns →</div>
         <div class="table-scroll">
           <table class="grades-table">
             <thead>

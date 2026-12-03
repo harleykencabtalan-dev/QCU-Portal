@@ -1462,8 +1462,15 @@ body.modal-open {
   }
 }
 
-.mobile-grade-meta {
+.mobile-swipe-hint {
   display: none;
+}
+
+.table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 @media (max-width: 640px) {
@@ -1605,43 +1612,21 @@ body.modal-open {
     border-radius: 22px;
   }
   .grades-table {
+    min-width: 660px;
     width: 100%;
-    table-layout: fixed;
   }
   .grades-table th,
   .grades-table td {
-    padding: 10px 4px;
-    font-size: 12px;
-    vertical-align: middle;
+    padding: 12px 8px;
+    font-size: 13px;
+    white-space: nowrap;
   }
-  .grades-table th:nth-child(1),
-  .grades-table td:nth-child(1) {
-    width: 56px;
-  }
-  .grades-table th:nth-child(3),
-  .grades-table td:nth-child(3),
-  .grades-table th:nth-child(4),
-  .grades-table td:nth-child(4),
-  .grades-table th:nth-child(5),
-  .grades-table td:nth-child(5) {
-    display: none;
-  }
-  .grades-table th:nth-child(6),
-  .grades-table td:nth-child(6) {
-    width: 46px;
-    text-align: center;
-  }
-  .grades-table th:nth-child(7),
-  .grades-table td:nth-child(7) {
-    width: 66px;
-    text-align: right;
-  }
-  .mobile-grade-meta {
+  .mobile-swipe-hint {
     display: block;
-    margin-top: 2px;
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 600;
     color: var(--blue-ink-muted);
+    margin-bottom: 8px;
   }
 }
 
