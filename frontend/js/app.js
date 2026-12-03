@@ -602,20 +602,20 @@
 
     const modeBadge =
       api.getMode() === "live"
-        ? `<span class="badge badge-green">Live MySQL</span>`
-        : `<span class="badge badge-yellow">Demo Mode</span>`;
+        ? `<span class="badge badge-green hide-mobile">Live MySQL</span>`
+        : `<span class="badge badge-yellow hide-mobile">Demo Mode</span>`;
 
     const roleBadge = isAdmin
       ? `<span class="badge badge-red">Admin</span>`
       : u.is_student_leader
-      ? `<span class="badge badge-yellow">Student Leader</span>`
+      ? `<span class="badge badge-yellow">Leader</span>`
       : `<span class="badge badge-blue">Student</span>`;
 
     document.getElementById("topbar-actions").innerHTML = `
       ${modeBadge}
       ${roleBadge}
       <button type="button" class="btn-pill btn-frost btn-sm" id="topbar-switch-btn">
-        ${esc(u.name.split(" ")[0])} · Switch POV
+        ${esc(u.name.split(" ")[0])} ▾
       </button>
     `;
     document.getElementById("topbar-switch-btn").addEventListener("click", showPovSwitcherModal);
@@ -696,7 +696,7 @@
       .map(
         (c) => `
       <div class="hairline-row">
-        <div style="display:flex;align-items:center;gap:14px;min-width:0;">
+        <div class="sched-row-inner">
           <span class="schedule-time">${esc(c.start)} – ${esc(c.end)}</span>
           <div class="row-main">
             <span class="row-title">${esc(c.code)} · ${esc(c.title)}</span>
@@ -1119,14 +1119,16 @@
 
       <section class="glass-panel">
         <div class="day-pills">${semBtns}</div>
-        <table class="grades-table">
-          <thead>
-            <tr>
-              <th>Code</th><th>Subject</th><th>Units</th><th>Midterm</th><th>Finals</th><th>Final</th><th>Status</th>
-            </tr>
-          </thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
+        <div class="table-scroll">
+          <table class="grades-table">
+            <thead>
+              <tr>
+                <th>Code</th><th>Subject</th><th>Units</th><th>Midterm</th><th>Finals</th><th>Final</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
       </section>
     `;
 
