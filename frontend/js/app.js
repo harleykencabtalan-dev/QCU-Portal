@@ -5,7 +5,7 @@
 (() => {
   const api = window.QcuApi;
   const qr = window.QcuQr;
-  const { CLASS_SCHEDULE, STUDENT_GRADES } = window.QcuData;
+  const { CLASS_SCHEDULE, STUDENT_GRADES, ID_CARD_EXTRAS } = window.QcuData;
 
   const ICONS = {
     home: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
@@ -17,8 +17,15 @@
     users: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="2"/><path d="M2.5 19.5c.6-3 3.2-4.5 6.5-4.5s5.9 1.5 6.5 4.5M16 7.5a3 3 0 0 1 0 6M21.5 19.5c-.4-2.2-1.8-3.6-4-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     switchIcon: '<svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M16 3l4 4-4 4M20 7H8a4 4 0 0 0-4 4M8 21l-4-4 4-4M4 17h12a4 4 0 0 0 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     arrowRight: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    arrowUpRight: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     alert: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3L2 20h20L12 3Zm0 7v4m0 3h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="11" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2"/></svg>'
+    lock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="4" y="11" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2"/></svg>',
+    pin: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="11" r="2" stroke="currentColor" stroke-width="2"/></svg>',
+    clock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    calendar: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 3v4M8 3v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    book: '<svg width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21V5.5ZM22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2V5.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+    dumbbell: '<svg width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M6.5 6.5l11 11M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M3 10l7-7M14 21l7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    stage: '<svg width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M4 4c3 3 5 4 8 4s5-1 8-4M4 4v8c2 0 4-1 5-3M20 4v8c-2 0-4-1-5-3M6 19v-2a2 2 0 0 1 4 0v2M14 19v-2a2 2 0 0 1 4 0v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
 
   const state = {
@@ -27,14 +34,15 @@
     activeTab: "dashboard",
     scheduleDay: "Mon",
     calYear: 2026,
-    calMonth: 11, // 0-indexed -> 11 = December 2026
+    calMonth: 11,
     calSelectedDate: "2026-12-10",
     gradeSemIdx: 0,
-    selectedFacilityId: 2,
-    facilitySubTab: "book", // "book" | "mine"
+    selectedFacilityId: 1,
+    facilitySubTab: "all", // "all" | "mine"
     bookingDate: "2026-12-10",
-    selectedStart: "13:00",
-    selectedEnd: "15:00",
+    selectedStart: "09:00",
+    selectedEnd: "10:00",
+    idCardSide: "front", // "front" | "back" | "qr"
     adminConfigFacilityId: 2,
     facilities: [],
     availability: null,
@@ -66,7 +74,7 @@
   function openModal(title, html) {
     const overlay = document.getElementById("modal-overlay");
     document.getElementById("modal-body").innerHTML = `
-      <h2 id="modal-title" class="section-title" style="margin-bottom:16px;">${esc(title)}</h2>
+      ${title ? `<h2 id="modal-title" class="section-title" style="margin-bottom:14px;">${esc(title)}</h2>` : `<h2 id="modal-title" class="hidden">Modal</h2>`}
       ${html}
     `;
     overlay.classList.remove("hidden");
@@ -90,6 +98,13 @@
     };
     const [cls, lbl] = map[status] || ["badge-frost", status];
     return `<span class="badge ${cls}">${esc(lbl)}</span>`;
+  }
+
+  function formatHourLabel(hhmm) {
+    const [h, m] = String(hhmm).split(":").map(Number);
+    const suffix = h >= 12 ? "PM" : "AM";
+    const h12 = h % 12 || 12;
+    return `${h12}:${String(m || 0).padStart(2, "0")} ${suffix}`;
   }
 
   async function refreshData() {
@@ -129,41 +144,140 @@
   }
 
   // =========================================================================
-  // Modals: Digital Student ID, QR Pass, POV Switcher, Reject Reason
+  // Physical-Inspired QCU Student ID Modal (Front / Back / QR Pass)
   // =========================================================================
+  function getQcuIdDetails(u) {
+    const stuNo = u.student_number || "23-0108";
+    const extra = ID_CARD_EXTRAS[stuNo];
+    if (extra) return { stuNo, ...extra };
+    const parts = String(u.name || "Student").trim().split(/\s+/);
+    const last = parts.length > 1 ? parts[parts.length - 1].toUpperCase() : parts[0].toUpperCase();
+    const first = parts.length > 1 ? parts.slice(0, -1).join(" ") : "";
+    return {
+      stuNo,
+      lastName: last,
+      firstMiddle: first,
+      program: "BSIT",
+      birthDate: "July 24, 2005",
+      address: "673 Quirino Hwy, Novaliches, Quezon City",
+      emergencyName: "Parent / Guardian",
+      emergencyPhone: "0917-000-0000",
+      validUntil: "August 2029",
+    };
+  }
+
   function showDigitalIdModal() {
     const u = state.user;
     if (!u) return;
-    const leaderPill = u.is_student_leader
-      ? `<span class="badge badge-yellow">Verified Student Leader${u.organization_name ? " · " + esc(u.organization_name) : ""}</span>`
-      : `<span class="badge badge-frost" style="background:rgba(255,255,255,0.2);color:#fff;">Regular Student</span>`;
+    const d = getQcuIdDetails(u);
 
-    openModal(
-      "Digital Student Identity",
-      `
-      <div class="digital-id-card">
-        <div class="id-card-top">
-          <span class="id-uni">QUEZON CITY UNIVERSITY · OFFICIAL PASS</span>
-          <span class="badge" style="background:rgba(255,255,255,0.18);color:#fff;">AY 2026–2027</span>
+    const qcuSealSvg = `<svg width="30" height="30" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#1d4ed8" stroke-width="2" fill="#fef3c7"/><path d="M16 7v14M11 12l5-5 5 5M9 22h14" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+    const qcSealSvg = `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><polygon points="16,3 29,27 3,27" stroke="#3b6fc4" stroke-width="1.8" fill="#eff6ff"/><path d="M16 12v10M13 22h6" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+    const portraitSvg = `<svg width="70" height="70" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="4" fill="#64748b"/><path d="M4.5 20.5c1-4 3.8-6 7.5-6s6.5 2 7.5 6" fill="#64748b"/></svg>`;
+    const sigSvg = `<svg width="78" height="28" viewBox="0 0 90 32" fill="none"><path d="M12 24C18 10 28 6 24 22c-2 8 10-14 18-12 6 1-6 14 2 14 7 0 18-10 30-10" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+    const frontHtml = `
+      <div class="qcu-id-card">
+        <div class="qcu-id-watermark">
+          <svg width="110" height="160" viewBox="0 0 60 90" fill="#1e3a8a"><rect x="26" y="10" width="8" height="72"/><rect x="14" y="25" width="6" height="57"/><rect x="40" y="25" width="6" height="57"/></svg>
         </div>
-        <div class="id-body">
+        <div class="qcu-id-front-head">
+          <div class="qcu-id-seals">${qcuSealSvg}${qcSealSvg}</div>
           <div>
-            <div class="id-avatar-pill">${esc(u.avatar_initials)}</div>
-            <div style="font-size:20px;font-weight:800;letter-spacing:-0.02em;">${esc(u.name)}</div>
-            <div style="font-size:13px;opacity:0.86;margin-top:4px;">Student No: <strong>${esc(u.student_number || "ADMIN")}</strong></div>
-            <div style="font-size:12px;opacity:0.78;margin-bottom:12px;">${esc(u.college || "QCU Administration")}${u.year_level ? " · " + esc(u.year_level) : ""}</div>
-            ${leaderPill}
+            <div class="qcu-id-uni-title">QUEZON CITY<br/>UNIVERSITY</div>
+            <div class="qcu-id-uni-addr">673 Quirino Highway, San Bartolome<br/>Novaliches, Quezon City</div>
           </div>
-          <div class="id-qr-wrap">
-            ${qr.renderQrSvg(u.digital_id_qr_payload, 132)}
+        </div>
+        <div class="qcu-id-front-body">
+          <div class="qcu-id-photo-box" aria-label="Student Portrait Placeholder">
+            ${portraitSvg}
+            <span style="font-size:11px;font-weight:800;margin-top:4px;color:#334155;">${esc(u.avatar_initials)}</span>
+          </div>
+          <div class="qcu-id-studno">${esc(d.stuNo)}</div>
+          <div class="qcu-id-sig">${sigSvg}</div>
+          <div class="qcu-id-fullname">
+            ${esc(d.lastName)},
+            <small>${esc(d.firstMiddle)}</small>
+          </div>
+          ${u.is_student_leader ? `<span class="badge badge-yellow" style="margin-top:8px;">Verified Student Leader</span>` : ""}
+        </div>
+        <div class="qcu-id-program-band">${esc(d.program)}</div>
+      </div>
+    `;
+
+    const backHtml = `
+      <div class="qcu-id-card">
+        <div class="qcu-id-back-body">
+          <div><span class="qcu-id-back-label">Date of Birth:</span> ${esc(d.birthDate)}</div>
+          <div style="margin-top:3px;"><span class="qcu-id-back-label">Address:</span> ${esc(d.address)}</div>
+          <div style="margin-top:10px;font-weight:800;">IN CASE OF EMERGENCY, PLEASE NOTIFY</div>
+          <div><span class="qcu-id-back-label">Name:</span> ${esc(d.emergencyName)}</div>
+          <div><span class="qcu-id-back-label">Phone No.:</span> ${esc(d.emergencyPhone)}</div>
+
+          <div class="qcu-id-important">
+            <h4>IMPORTANT</h4>
+            <ul>
+              <li>The ID holder is a bona fide QCU student.</li>
+              <li>This ID is non-transferable.</li>
+              <li>This ID is invalid if altered or tampered with.</li>
+              <li>This ID should be worn conspicuously at all times inside the campus.</li>
+              <li>In case of loss, please return it to the Office of Student Affairs and Services Division. Contact number: 8806-3165</li>
+            </ul>
+          </div>
+
+          <div class="qcu-id-signatory">
+            <div style="font-weight:800;font-size:11px;">MERLY P. DELA CRUZ</div>
+            <div style="font-size:9.5px;color:#475569;">Director, Student Affairs and Services Division</div>
+          </div>
+
+          <div class="qcu-id-back-footer">
+            <div class="qcu-ched-stamp">QCU<br/>CHED<br/><span style="font-size:7px;font-weight:600;">UNIFAST</span></div>
+            <div style="text-align:center;">
+              <div style="font-size:9.5px;font-weight:700;margin-bottom:3px;">Valid Until : ${esc(d.validUntil)}</div>
+              ${qr.renderBarcodeSvg(d.stuNo, 154, 30)}
+              <div style="font-size:10px;font-weight:700;letter-spacing:0.08em;margin-top:2px;">${esc(d.stuNo)}</div>
+            </div>
           </div>
         </div>
       </div>
-      <p class="section-meta" style="margin:14px 0 0;text-align:center;">
-        Present this QR code at the Library Collaborative Room or Campus Gate for instant verification.
-      </p>
+    `;
+
+    const qrPassHtml = `
+      <div class="digital-id-card" style="max-width:360px;margin:0 auto;">
+        <div class="id-card-top">
+          <span class="id-uni">SCANNABLE CAMPUS ENTRY QR</span>
+          <span class="badge badge-yellow">${esc(d.stuNo)}</span>
+        </div>
+        <div class="id-body" style="justify-content:center;flex-direction:column;text-align:center;">
+          <div class="id-qr-wrap">${qr.renderQrSvg(u.digital_id_qr_payload, 168)}</div>
+          <div>
+            <div style="font-size:16px;font-weight:800;">${esc(u.name)}</div>
+            <div style="font-size:12px;opacity:0.85;">${esc(d.program)} · ${esc(u.college || "")}</div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const activeView = state.idCardSide === "back" ? backHtml : state.idCardSide === "qr" ? qrPassHtml : frontHtml;
+
+    openModal(
+      null,
+      `
+      <div class="id-tabs-bar">
+        <button type="button" class="day-pill ${state.idCardSide === "front" ? "active" : ""}" data-id-side="front">Front ID</button>
+        <button type="button" class="day-pill ${state.idCardSide === "back" ? "active" : ""}" data-id-side="back">Back ID</button>
+        <button type="button" class="day-pill ${state.idCardSide === "qr" ? "active" : ""}" data-id-side="qr">QR Scan Pass</button>
+      </div>
+      ${activeView}
       `
     );
+
+    document.querySelectorAll("[data-id-side]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.idCardSide = btn.dataset.idSide;
+        showDigitalIdModal();
+      });
+    });
   }
 
   function showReservationQrModal(resId) {
@@ -191,6 +305,163 @@
       </div>
       `
     );
+  }
+
+  // =========================================================================
+  // Reference-Matched Reserve Modal (2nd Uploaded Screenshot)
+  // =========================================================================
+  async function openReserveModal(facilityId) {
+    const fac = state.facilities.find((f) => f.id === Number(facilityId));
+    if (!fac) return;
+    const maxHours = Math.round(fac.max_duration_minutes / 60);
+    const avail = await api.getAvailability(fac.id, state.bookingDate);
+    const eqChecks = (fac.available_equipment || [])
+      .map(
+        (eq) => `<label class="chip-check"><input type="checkbox" name="equipment" value="${esc(eq)}" /> ${esc(eq)}</label>`
+      )
+      .join("");
+
+    const quickSlots = (avail.slots || [])
+      .filter((s) => !["BOOKED", "BUFFER", "BLACKOUT"].includes(s.status))
+      .slice(0, 6)
+      .map(
+        (s) => `
+        <button type="button" class="day-pill ${s.status === "PENDING" ? "" : ""}" data-pick-slot="${s.start_time}|${s.end_time}" style="${s.status === "PENDING" ? "border-color:rgba(245,158,11,0.5);" : ""}">
+          ${esc(formatHourLabel(s.start_time))}
+        </button>`
+      )
+      .join("");
+
+    openModal(
+      null,
+      `
+      <div class="hero-eyebrow" style="margin-bottom:4px;">A SPACE FOR YOUR NEXT BIG IDEA</div>
+      <h2 id="modal-title" class="section-title" style="font-size:24px;margin-bottom:6px;">Reserve ${esc(fac.name)}</h2>
+      <p class="row-sub" style="margin:0 0 18px;">
+        All bookings are subject to admin approval. Max ${maxHours} hours · Up to ${fac.max_capacity} attendees.
+      </p>
+
+      <form id="modal-reserve-form" class="form-stack">
+        <div class="field">
+          <label for="m-title">What are you planning?</label>
+          <input id="m-title" class="input-frost" required placeholder="e.g. Capstone project discussion" />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="m-date">Date</label>
+            <input id="m-date" type="date" class="input-frost" value="${esc(state.bookingDate)}" required />
+          </div>
+          <div class="field">
+            <label for="m-headcount">Expected attendees</label>
+            <input id="m-headcount" type="number" class="input-frost" min="${fac.min_capacity}" max="${fac.max_capacity}" value="${fac.min_capacity}" required />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="m-start">Start time</label>
+            <input id="m-start" type="time" class="input-frost" value="${esc(state.selectedStart)}" required />
+          </div>
+          <div class="field">
+            <label for="m-end">End time</label>
+            <input id="m-end" type="time" class="input-frost" value="${esc(state.selectedEnd)}" required />
+          </div>
+        </div>
+
+        ${
+          quickSlots
+            ? `<div class="field">
+                 <label>Open time slots (${esc(state.bookingDate)})</label>
+                 <div class="day-pills" style="margin-bottom:0;">${quickSlots}</div>
+               </div>`
+            : ""
+        }
+
+        <div class="field">
+          <label for="m-purpose">Purpose</label>
+          <textarea id="m-purpose" class="textarea-frost" required placeholder="Tell us a little about your activity..."></textarea>
+        </div>
+
+        ${
+          fac.require_attachment
+            ? `<div class="field">
+                 <label for="m-attachment">Adviser endorsement reference (Required)</label>
+                 <input id="m-attachment" class="input-frost" value="Adviser_Endorsement_2026.pdf" required />
+               </div>
+               <div class="field">
+                 <label>Equipment add-ons</label>
+                 <div class="chip-group">${eqChecks}</div>
+               </div>
+               <label class="chip-check" style="width:fit-content;">
+                 <input type="checkbox" id="m-pub-event" /> Auto-publish to Campus Events Board on approval
+               </label>`
+            : `<div class="field">
+                 <label for="m-co">Co-attendees (student numbers)</label>
+                 <input id="m-co" class="input-frost" placeholder="23-0143, 23-0144..." />
+               </div>`
+        }
+
+        <div class="info-note-frost">
+          ${ICONS.alert}
+          <span>Pending requests may overlap. The slot is only secured after approval.</span>
+        </div>
+
+        <button type="submit" class="btn-pill btn-hero fac-reserve-btn">
+          Submit reservation ${ICONS.arrowRight}
+        </button>
+      </form>
+      `
+    );
+
+    document.querySelectorAll("[data-pick-slot]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const [s, e] = btn.dataset.pickSlot.split("|");
+        document.getElementById("m-start").value = s;
+        document.getElementById("m-end").value = e;
+        state.selectedStart = s;
+        state.selectedEnd = e;
+      });
+    });
+
+    document.getElementById("modal-reserve-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const equipment = [...document.querySelectorAll('#modal-reserve-form input[name="equipment"]:checked')].map((el) => el.value);
+        const coRaw = document.getElementById("m-co")?.value || "";
+        const coAttendees = coRaw
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        const created = await api.createReservation({
+          facility_id: fac.id,
+          reservation_date: document.getElementById("m-date").value,
+          start_time: document.getElementById("m-start").value,
+          end_time: document.getElementById("m-end").value,
+          title: document.getElementById("m-title").value.trim(),
+          purpose: document.getElementById("m-purpose").value.trim(),
+          expected_headcount: Number(document.getElementById("m-headcount").value),
+          co_attendees: coAttendees,
+          requested_equipment: equipment,
+          attachment_name: document.getElementById("m-attachment")?.value.trim() || null,
+          publish_as_event: Boolean(document.getElementById("m-pub-event")?.checked),
+        });
+
+        state.bookingDate = document.getElementById("m-date").value;
+        closeModal();
+        await refreshData();
+        state.facilitySubTab = "mine";
+        render();
+        toast(
+          created.has_conflict
+            ? `Submitted (${created.reference_code}) — competing pending slot flagged for Admin.`
+            : `Reservation ${created.reference_code} submitted for Admin approval.`
+        );
+      } catch (err) {
+        toast(err.message, "error");
+      }
+    });
   }
 
   function showPovSwitcherModal() {
@@ -299,7 +570,7 @@
   }
 
   // =========================================================================
-  // Calendar Helpers (Dashboard)
+  // Calendar Helpers
   // =========================================================================
   function getCalendarEventsForDate(isoDate) {
     const items = [];
@@ -322,7 +593,7 @@
   }
 
   // =========================================================================
-  // Render Topbar & Bottom Dock
+  // Topbar & Floating Bottom Dock
   // =========================================================================
   function renderChrome() {
     const u = state.user;
@@ -349,7 +620,6 @@
     `;
     document.getElementById("topbar-switch-btn").addEventListener("click", showPovSwitcherModal);
 
-    // Floating Bottom Glass Dock
     const dock = document.getElementById("bottom-dock");
     if (isAdmin) {
       dock.innerHTML = `
@@ -402,6 +672,7 @@
       if (isAdmin) {
         showPovSwitcherModal();
       } else {
+        state.idCardSide = "front";
         showDigitalIdModal();
       }
     });
@@ -437,7 +708,6 @@
       )
       .join("");
 
-    // Monthly Calendar (December 2026)
     const year = state.calYear;
     const month = state.calMonth;
     const firstDow = new Date(year, month, 1).getDay();
@@ -564,7 +834,10 @@
       state.activeTab = "facilities";
       render();
     });
-    document.getElementById("hero-id-btn").addEventListener("click", showDigitalIdModal);
+    document.getElementById("hero-id-btn").addEventListener("click", () => {
+      state.idCardSide = "front";
+      showDigitalIdModal();
+    });
     document.getElementById("dash-see-events").addEventListener("click", () => {
       state.activeTab = "announcements";
       render();
@@ -602,51 +875,53 @@
     });
   }
 
+  // Reference-Matched 3-Column Facility Reservation Catalog
   function renderStudentFacilities(root) {
     const u = state.user;
-    const fac = state.facilities.find((f) => f.id === state.selectedFacilityId) || state.facilities[0];
-    const isLocked = fac.require_student_leader && !u.is_student_leader && u.role !== "ADMIN";
 
-    const facTabsHtml = state.facilities
+    const cardsHtml = state.facilities
       .map((f) => {
-        const badge = f.require_student_leader
-          ? `<span class="badge badge-yellow">Student Leaders</span>`
-          : `<span class="badge badge-blue">All Students</span>`;
-        return `
-        <button type="button" class="fac-tab ${f.id === fac.id ? "active" : ""}" data-select-fac="${f.id}">
-          <div class="fac-tab-top">
-            <span class="fac-tab-name">${esc(f.name)}</span>
-            ${badge}
-          </div>
-          <div class="fac-tab-meta">${esc(f.location)} · ${f.min_capacity}–${f.max_capacity} pax · ${f.cleanup_buffer_minutes}m buffer</div>
-        </button>`;
-      })
-      .join("");
+        const isLocked = f.require_student_leader && !u.is_student_leader && u.role !== "ADMIN";
+        const tone = f.category === "GYMNASIUM" ? "tone-yellow" : f.category === "AUDITORIUM" ? "tone-red" : "tone-blue";
+        const artIcon = f.category === "GYMNASIUM" ? ICONS.dumbbell : f.category === "AUDITORIUM" ? ICONS.stage : ICONS.book;
+        const maxHrs = Math.round(f.max_duration_minutes / 60);
 
-    const slotsHtml = (state.availability?.slots || [])
-      .map((s) => {
-        const blocked = ["BOOKED", "BUFFER", "BLACKOUT"].includes(s.status);
-        const isSel = !blocked && s.start_time === state.selectedStart;
-        const cls = blocked ? "is-blocked" : s.status === "PENDING" ? "is-pending" : "";
-        const badgeCls = s.status === "AVAILABLE" ? "badge-blue" : s.status === "PENDING" ? "badge-yellow" : "badge-red";
         return `
-        <button type="button" class="slot-btn ${cls} ${isSel ? "selected" : ""}" ${blocked ? "disabled" : ""} data-slot-start="${s.start_time}" data-slot-end="${s.end_time}">
-          <div style="display:flex;justify-content:space-between;width:100%;align-items:center;">
-            <span class="slot-time">${esc(s.start_time)} – ${esc(s.end_time)}</span>
-            <span class="badge ${badgeCls}">${esc(s.status)}</span>
+        <article class="fac-col">
+          <div class="fac-banner ${tone}">
+            <span class="fac-avail-pill">${f.is_active ? "Available to reserve" : "Temporarily closed"}</span>
+            ${artIcon}
           </div>
-          <span class="slot-desc">${esc(s.reason || "Open for reservation request")}</span>
-        </button>`;
-      })
-      .join("");
 
-    const eqChecks = (fac.available_equipment || [])
-      .map(
-        (eq) => `
-      <label class="chip-check">
-        <input type="checkbox" name="equipment" value="${esc(eq)}" /> ${esc(eq)}
-      </label>`
-      )
+          <h2 class="fac-col-title">
+            <span>${esc(f.name)}</span>
+            ${f.require_student_leader ? `<span style="color:var(--blue-ink-muted);">${ICONS.shield}</span>` : ""}
+          </h2>
+          <div class="fac-col-loc">${ICONS.pin} <span>${esc(f.location)}</span></div>
+          <p class="fac-col-desc">${esc(f.description)}</p>
+
+          <div class="fac-specs">
+            <div class="fac-spec-row">${ICONS.users} <span>Up to ${f.max_capacity} people</span></div>
+            <div class="fac-spec-row">${ICONS.clock} <span>${maxHrs} hours maximum</span></div>
+            <div class="fac-spec-row">${ICONS.calendar} <span>${formatHourLabel(f.operating_start)} – ${formatHourLabel(f.operating_end)}</span></div>
+            ${
+              f.require_student_leader
+                ? `<div class="fac-spec-row" style="color:var(--accent-yellow-ink);">${ICONS.shield} <span>Verified student leaders only</span></div>`
+                : ""
+            }
+          </div>
+
+          ${
+            isLocked
+              ? `<button type="button" class="btn-pill fac-locked-btn" data-locked-fac="${f.id}">
+                   ${ICONS.lock} Student leader access required
+                 </button>`
+              : `<button type="button" class="btn-pill btn-hero fac-reserve-btn" data-open-reserve="${f.id}">
+                   Reserve this space ${ICONS.arrowUpRight}
+                 </button>`
+          }
+        </article>`;
+      })
       .join("");
 
     const myResHtml = state.reservations
@@ -668,110 +943,34 @@
       .join("");
 
     root.innerHTML = `
-      <section class="hero-stage" style="padding:22px 28px;">
-        <div class="hero-watermark" aria-hidden="true">FACILITIES</div>
-        <div class="hero-content">
+      <section class="glass-panel" style="padding:30px 32px;">
+        <div class="fac-catalog-header">
           <div>
-            <div class="hero-eyebrow">Campus Spaces &amp; Equipment</div>
-            <h1 class="hero-title">Facility <span class="light-phrase">Reservation</span></h1>
+            <div class="hero-eyebrow" style="margin-bottom:6px;">QCU CAMPUS SERVICES</div>
+            <h1 class="hero-title" style="font-size:clamp(26px,3vw,36px);">Find your space. Make things happen.</h1>
+            <p class="hero-subtitle">Spaces for collaboration, connection, and everything in between.</p>
           </div>
-          <div style="display:flex;gap:8px;">
-            <button type="button" class="btn-pill ${state.facilitySubTab === "book" ? "btn-hero" : "btn-frost"}" data-fac-sub="book">Book a Facility</button>
-            <button type="button" class="btn-pill ${state.facilitySubTab === "mine" ? "btn-hero" : "btn-frost"}" data-fac-sub="mine">My Reservations (${state.reservations.length})</button>
+          <div class="section-meta" style="display:flex;align-items:center;gap:6px;">
+            ${ICONS.calendar} <span>${esc(state.bookingDate)}</span>
           </div>
         </div>
+
+        <div class="fac-subnav">
+          <div class="fac-subnav-tabs">
+            <button type="button" class="fac-subtab ${state.facilitySubTab === "all" ? "active" : ""}" data-fac-sub="all">All facilities</button>
+            <button type="button" class="fac-subtab ${state.facilitySubTab === "mine" ? "active" : ""}" data-fac-sub="mine">My reservations (${state.reservations.length})</button>
+          </div>
+          <div class="section-meta" style="display:flex;align-items:center;gap:6px;padding-bottom:8px;">
+            ${ICONS.shield} <span>Every reservation is reviewed with care</span>
+          </div>
+        </div>
+
+        ${
+          state.facilitySubTab === "mine"
+            ? `<div class="hairline-list">${myResHtml || '<p class="row-sub">No reservations submitted yet.</p>'}</div>`
+            : `<div class="fac-grid-3">${cardsHtml}</div>`
+        }
       </section>
-
-      ${
-        state.facilitySubTab === "mine"
-          ? `<section class="glass-panel">
-               <div class="section-head"><h2 class="section-title">My Facility Reservations</h2></div>
-               <div class="hairline-list">${myResHtml || '<p class="row-sub">No reservations submitted yet.</p>'}</div>
-             </section>`
-          : `
-      <section class="facility-tabs">${facTabsHtml}</section>
-
-      <section class="grid-equal">
-        <div class="glass-panel">
-          <div class="section-head">
-            <div>
-              <h2 class="section-title">Availability · ${esc(fac.name)}</h2>
-              <span class="section-meta">${fac.operating_start}–${fac.operating_end} · Max ${fac.max_duration_minutes} mins · ${fac.min_lead_time_hours}h lead</span>
-            </div>
-            <input type="date" id="booking-date-picker" class="input-frost" style="width:auto;" value="${esc(state.bookingDate)}" />
-          </div>
-          <div class="slot-grid">${slotsHtml}</div>
-        </div>
-
-        <div class="glass-panel frost-bright">
-          <div class="section-head">
-            <h2 class="section-title">Reservation Request</h2>
-            <span class="badge badge-blue">Manual Admin Approval</span>
-          </div>
-
-          ${
-            isLocked
-              ? `<div class="conflict-banner" style="background:var(--accent-yellow-soft);color:var(--accent-yellow-ink);border-color:rgba(245,158,11,0.4);">
-                   ${ICONS.lock}
-                   <span><strong>Verified Student Leader Required:</strong> Switch to Maria Santos (Student Leader) or ask Admin to verify your badge to book ${esc(fac.name)}.</span>
-                 </div>`
-              : ""
-          }
-
-          <form id="reservation-form" class="form-stack">
-            <div class="field">
-              <label for="res-title">Activity / Event Title</label>
-              <input id="res-title" class="input-frost" required placeholder="e.g., IT Capstone Defense Rehearsal" />
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="res-start">Start Time</label>
-                <input id="res-start" type="time" class="input-frost" value="${esc(state.selectedStart)}" required />
-              </div>
-              <div class="field">
-                <label for="res-end">End Time</label>
-                <input id="res-end" type="time" class="input-frost" value="${esc(state.selectedEnd)}" required />
-              </div>
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="res-headcount">Expected Headcount (${fac.min_capacity}–${fac.max_capacity})</label>
-                <input id="res-headcount" type="number" class="input-frost" min="${fac.min_capacity}" max="${fac.max_capacity}" value="${fac.min_capacity}" required />
-              </div>
-              ${
-                fac.require_attachment
-                  ? `<div class="field">
-                       <label for="res-attachment">Endorsement Reference (Required)</label>
-                       <input id="res-attachment" class="input-frost" value="Adviser_Endorsement_2026.pdf" required />
-                     </div>`
-                  : `<div class="field">
-                       <label for="res-co">Co-Attendees (Student Nos.)</label>
-                       <input id="res-co" class="input-frost" placeholder="23-0142, 23-0199, 23-0211" />
-                     </div>`
-              }
-            </div>
-            <div class="field">
-              <label>Equipment &amp; Setup Add-ons</label>
-              <div class="chip-group">${eqChecks}</div>
-            </div>
-            <div class="field">
-              <label for="res-purpose">Purpose &amp; Notes</label>
-              <textarea id="res-purpose" class="textarea-frost" required placeholder="Describe your activity, setup, or study objective"></textarea>
-            </div>
-            ${
-              fac.category !== "COLLAB_ROOM"
-                ? `<label class="chip-check" style="width:fit-content;">
-                     <input type="checkbox" id="res-pub-event" /> Auto-publish to Campus Events Board upon approval
-                   </label>`
-                : ""
-            }
-            <button type="submit" class="btn-pill btn-hero" ${isLocked ? "disabled style='opacity:0.55;cursor:not-allowed;'" : ""}>
-              Submit Reservation Request <span class="btn-arrow">${ICONS.arrowRight}</span>
-            </button>
-          </form>
-        </div>
-      </section>`
-      }
     `;
 
     root.querySelectorAll("[data-fac-sub]").forEach((btn) => {
@@ -781,68 +980,15 @@
       });
     });
 
-    root.querySelectorAll("[data-select-fac]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        state.selectedFacilityId = Number(btn.dataset.selectFac);
-        state.availability = await api.getAvailability(state.selectedFacilityId, state.bookingDate);
-        render();
-      });
+    root.querySelectorAll("[data-open-reserve]").forEach((btn) => {
+      btn.addEventListener("click", () => openReserveModal(btn.dataset.openReserve));
     });
 
-    const dp = document.getElementById("booking-date-picker");
-    if (dp) {
-      dp.addEventListener("change", async () => {
-        state.bookingDate = dp.value;
-        state.availability = await api.getAvailability(state.selectedFacilityId, state.bookingDate);
-        render();
-      });
-    }
-
-    root.querySelectorAll("[data-slot-start]").forEach((btn) => {
+    root.querySelectorAll("[data-locked-fac]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.selectedStart = btn.dataset.slotStart;
-        state.selectedEnd = btn.dataset.slotEnd;
-        render();
+        toast("Switch to Verified Student Leader (Maria Santos) via POV Switcher to reserve this facility.", "error");
       });
     });
-
-    const form = document.getElementById("reservation-form");
-    if (form) {
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        try {
-          const equipment = [...form.querySelectorAll('input[name="equipment"]:checked')].map((el) => el.value);
-          const coRaw = document.getElementById("res-co")?.value || "";
-          const coAttendees = coRaw
-            .split(",")
-            .map((s) => s.trim())
-            .filter(Boolean);
-          const created = await api.createReservation({
-            facility_id: fac.id,
-            reservation_date: state.bookingDate,
-            start_time: document.getElementById("res-start").value,
-            end_time: document.getElementById("res-end").value,
-            title: document.getElementById("res-title").value.trim(),
-            purpose: document.getElementById("res-purpose").value.trim(),
-            expected_headcount: Number(document.getElementById("res-headcount").value),
-            co_attendees: coAttendees,
-            requested_equipment: equipment,
-            attachment_name: document.getElementById("res-attachment")?.value.trim() || null,
-            publish_as_event: Boolean(document.getElementById("res-pub-event")?.checked),
-          });
-          await refreshData();
-          state.facilitySubTab = "mine";
-          render();
-          toast(
-            created.has_conflict
-              ? `Submitted (${created.reference_code}) — flagged competing pending slot for Admin review.`
-              : `Reservation ${created.reference_code} submitted for Admin approval.`
-          );
-        } catch (err) {
-          toast(err.message, "error");
-        }
-      });
-    }
 
     root.querySelectorAll("[data-qr-pass]").forEach((btn) => {
       btn.addEventListener("click", () => showReservationQrModal(btn.dataset.qrPass));

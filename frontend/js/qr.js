@@ -1,5 +1,5 @@
 /**
- * Deterministic client-side SVG QR matrix renderer (zero external assets/images).
+ * Deterministic client-side SVG QR matrix & 1D Barcode renderer (zero external assets).
  */
 window.QcuQr = (() => {
   function hashPayload(str) {
@@ -50,5 +50,20 @@ window.QcuQr = (() => {
     return `<svg width="${px}" height="${px}" viewBox="0 0 ${grid} ${grid}" fill="${color}" role="img" aria-label="QR Code for ${String(payload).replace(/"/g, "&quot;")}">${rects.join("")}</svg>`;
   }
 
-  return { renderQrSvg };
+  function renderBarcodeSvg(code, width = 180, height = 38, color = "#1e293b") {
+    const str = String(code || "23-0108");
+    let seed = hashPayload(str);
+    const bars = [];
+    let x = 2;
+    while (x < width - 4) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const w = (seed % 3) + 1;
+      const gap = ((seed >> 4) % 2) + 1.4;
+      bars.push(`<rect x="${x.toFixed(1)}" y="0" width="${w}" height="${height}"/>`);
+      x += w + gap;
+    }
+    return `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" fill="${color}" role="img" aria-label="Barcode ${str.replace(/"/g, "&quot;")}">${bars.join("")}</svg>`;
+  }
+
+  return { renderQrSvg, renderBarcodeSvg };
 })();

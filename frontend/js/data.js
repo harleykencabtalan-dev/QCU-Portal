@@ -1,6 +1,6 @@
 /**
- * Frontend Class Schedule, Student Grades, and Offline Demo Fallback Dataset
- * mirroring the 4NF MySQL seed state.
+ * Frontend Class Schedule, Student Grades, QCU ID Profile Extensions,
+ * and Offline Demo Fallback Dataset mirroring the 4NF MySQL seed state.
  */
 window.QcuData = (() => {
   const CLASS_SCHEDULE = {
@@ -55,6 +55,50 @@ window.QcuData = (() => {
       ]
     }
   ];
+
+  // Extended physical QCU ID metadata keyed by student_number
+  const ID_CARD_EXTRAS = {
+    "23-0142": {
+      lastName: "DELA CRUZ",
+      firstMiddle: "Juan Miguel R.",
+      program: "BSCS",
+      birthDate: "March 18, 2005",
+      address: "42 Quirino Hwy, Brgy. San Bartolome, Quezon City",
+      emergencyName: "Elena R. Dela Cruz",
+      emergencyPhone: "0917-542-8810",
+      validUntil: "August 2028"
+    },
+    "23-0108": {
+      lastName: "SANTOS",
+      firstMiddle: "Maria Clara D.",
+      program: "BSIT",
+      birthDate: "July 24, 2005",
+      address: "87 Kalayaan Ave., Brgy. Central, Quezon City",
+      emergencyName: "Roberto D. Santos",
+      emergencyPhone: "0918-634-2190",
+      validUntil: "August 2029"
+    },
+    "22-0419": {
+      lastName: "MENDOZA",
+      firstMiddle: "Carlo A.",
+      program: "BSA",
+      birthDate: "November 02, 2004",
+      address: "19 Commonwealth Ave., Brgy. Batasan Hills, Quezon City",
+      emergencyName: "Marites A. Mendoza",
+      emergencyPhone: "0920-411-7732",
+      validUntil: "August 2027"
+    },
+    "24-0087": {
+      lastName: "VILLANUEVA",
+      firstMiddle: "Angela T.",
+      program: "BSECE",
+      birthDate: "January 11, 2006",
+      address: "105 Regalado Hwy, Brgy. Fairview, Quezon City",
+      emergencyName: "Tomas T. Villanueva",
+      emergencyPhone: "0919-882-4501",
+      validUntil: "August 2029"
+    }
+  };
 
   function createDemoState() {
     return {
@@ -130,10 +174,10 @@ window.QcuData = (() => {
           id: 1,
           name: "Library Collaborative Room A",
           category: "COLLAB_ROOM",
-          location: "2F Main Library · East Wing",
-          description: "Sound-insulated collaborative study pod equipped with smart display and glass whiteboard for group thesis and project sessions.",
+          location: "Library Building · 2nd Floor",
+          description: "A little space for your next big idea. Study, collaborate, and create together.",
           min_capacity: 3,
-          max_capacity: 10,
+          max_capacity: 12,
           require_student_leader: false,
           require_attachment: false,
           operating_start: "07:00",
@@ -151,20 +195,20 @@ window.QcuData = (() => {
           id: 2,
           name: "University Gymnasium",
           category: "GYMNASIUM",
-          location: "Sports Complex · Ground Floor",
-          description: "Full-size covered university court with bleacher seating, stage rigging, and PA acoustics for assemblies, sports fests, and tournaments.",
+          location: "Sports Complex · Main Campus",
+          description: "Bring your community together for sports, organization activities, and campus-wide events.",
           min_capacity: 50,
-          max_capacity: 800,
+          max_capacity: 500,
           require_student_leader: true,
           require_attachment: true,
           operating_start: "07:00",
           operating_end: "20:00",
           min_duration_minutes: 60,
-          max_duration_minutes: 360,
+          max_duration_minutes: 240,
           cleanup_buffer_minutes: 30,
           min_lead_time_hours: 48,
           max_active_bookings_per_student: 2,
-          amenities: ["Covered Hardwood Court", "Bleacher Seating (800)", "Locker Rooms", "Emergency Exits"],
+          amenities: ["Covered Hardwood Court", "Bleacher Seating", "Locker Rooms", "Emergency Exits"],
           available_equipment: ["Sound System", "200 Monobloc Chairs", "LED Scoreboard", "Podium", "2 Wireless Mics"],
           is_active: true
         },
@@ -172,20 +216,20 @@ window.QcuData = (() => {
           id: 3,
           name: "Main Auditorium",
           category: "AUDITORIUM",
-          location: "Administration Building · 3rd Floor",
-          description: "Tiered theater-style auditorium with stage lighting, acoustic baffling, and dual projection for seminars, hackathons, and cultural shows.",
+          location: "Academic Building · Ground Floor",
+          description: "Set the stage for inspiring talks, performances, and unforgettable university moments.",
           min_capacity: 40,
-          max_capacity: 450,
+          max_capacity: 300,
           require_student_leader: true,
           require_attachment: true,
           operating_start: "07:00",
           operating_end: "20:00",
           min_duration_minutes: 60,
-          max_duration_minutes: 300,
+          max_duration_minutes: 240,
           cleanup_buffer_minutes: 30,
           min_lead_time_hours: 72,
           max_active_bookings_per_student: 2,
-          amenities: ["450 Padded Theater Seats", "Stage Lighting Rig", "Acoustic Soundproofing", "Backstage Green Room"],
+          amenities: ["Padded Theater Seats", "Stage Lighting Rig", "Acoustic Soundproofing", "Backstage Green Room"],
           available_equipment: ["4K Dual Laser Projector", "Stage Podium", "4 Wireless Mics", "Livestream Capture Deck"],
           is_active: true
         }
@@ -392,5 +436,5 @@ window.QcuData = (() => {
     };
   }
 
-  return { CLASS_SCHEDULE, STUDENT_GRADES, createDemoState };
+  return { CLASS_SCHEDULE, STUDENT_GRADES, ID_CARD_EXTRAS, createDemoState };
 })();
