@@ -1841,6 +1841,18 @@ body.modal-open {
   color: var(--blue-ink-soft);
 }
 
+.feedback-callout {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(251, 191, 36, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.36);
+  color: var(--accent-yellow-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
 /* ==========================================================================
    Physical-Inspired QCU Student ID Card (Front & Back Flip View)
    ========================================================================== */

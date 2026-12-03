@@ -965,13 +965,18 @@
       .map(
         (r) => `
       <div class="hairline-row">
-        <div class="row-main">
+        <div class="row-main" style="flex:1;">
           <span class="row-title">${esc(r.facility_name)} · ${esc(r.reference_code)}</span>
           <span class="row-sub">${esc(r.title)} · ${esc(r.reservation_date)} (${esc(r.start_time)}–${esc(r.end_time)})</span>
-          ${r.admin_remarks ? `<span class="row-sub" style="color:var(--blue-hero-deep);">Admin Note: ${esc(r.admin_remarks)}</span>` : ""}
+          ${
+            r.admin_remarks
+              ? `<div class="feedback-callout"><strong>Admin Feedback:</strong> ${esc(r.admin_remarks)}</div>`
+              : ""
+          }
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           ${statusBadge(r.status)}
+          ${r.status === "PENDING" && r.admin_remarks ? `<span class="badge badge-yellow">💬 Needs Action</span>` : ""}
           ${r.status === "APPROVED" ? `<button type="button" class="btn-pill btn-hero btn-sm" data-qr-pass="${r.id}">QR Pass</button>` : ""}
           ${["PENDING", "APPROVED"].includes(r.status) ? `<button type="button" class="btn-pill btn-danger-soft btn-sm" data-cancel-res="${r.id}">Cancel</button>` : ""}
         </div>
