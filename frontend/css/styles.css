@@ -1471,6 +1471,28 @@ body.modal-open {
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(21, 101, 245, 0.55) rgba(10, 37, 92, 0.08);
+}
+
+.table-scroll::-webkit-scrollbar {
+  display: block;
+  height: 8px;
+}
+
+.table-scroll::-webkit-scrollbar-track {
+  background: rgba(10, 37, 92, 0.08);
+  border-radius: 999px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+  background: rgba(21, 101, 245, 0.55);
+  border-radius: 999px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(21, 101, 245, 0.8);
 }
 
 @media (max-width: 640px) {
